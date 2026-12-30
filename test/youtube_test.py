@@ -248,6 +248,43 @@ PARSE_TESTS = [
         None,
         "https://www.youtube.com/shorts/",
     ),
+    (
+        "https://www.youtube.com/live/jfKfPfyJRdk",
+        YoutubeVideo(id="jfKfPfyJRdk", playlist=None),
+        "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+    ),
+    (
+        "https://www.youtube.com/live/jfKfPfyJRdk?si=abcd1234",
+        YoutubeVideo(id="jfKfPfyJRdk", playlist=None),
+        "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+    ),
+    (
+        "https://www.youtube.com/live/jfKfPfyJRdk?list=OLAK5uy_k5D3LRPPwM7nIha78jFVoRU9RadBRsuPY",
+        YoutubeVideo(
+            id="jfKfPfyJRdk", playlist="OLAK5uy_k5D3LRPPwM7nIha78jFVoRU9RadBRsuPY"
+        ),
+        "https://www.youtube.com/watch?v=jfKfPfyJRdk&list=OLAK5uy_k5D3LRPPwM7nIha78jFVoRU9RadBRsuPY",
+    ),
+    (
+        "https://www.youtube.com/live/jfKfPfyJRdk/nonsense?whatever",
+        YoutubeVideo(id="jfKfPfyJRdk", playlist=None),
+        "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+    ),
+    (
+        "https://www.youtube.com/live/jfKfPfyJRdk%5D",
+        YoutubeVideo(id="jfKfPfyJRdk", playlist=None),
+        "https://www.youtube.com/watch?v=jfKfPfyJRdk",
+    ),
+    (
+        "https://www.youtube.com/live/",
+        None,
+        "https://www.youtube.com/live/",
+    ),
+    (
+        "https://www.youtube.com/live/invalid",
+        None,
+        "https://www.youtube.com/live/invalid",
+    ),
 ]
 
 

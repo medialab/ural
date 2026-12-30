@@ -387,6 +387,22 @@ def parse_youtube_url(url, fix_common_mistakes=True):
 
         return YoutubeShort(id=v)
 
+    elif path.startswith("/live/"):
+        splitted_path = pathsplit(path)
+
+        if len(splitted_path) < 2:
+            return None
+
+        v = splitted_path[1]
+
+        if fix_common_mistakes:
+            v = v[:11]
+
+        if not is_youtube_video_id(v):
+            return
+
+        return YoutubeVideo(id=v, playlist=list_query)
+
     else:
         path = path.rstrip("/")
         if path.count("/") == 1:
